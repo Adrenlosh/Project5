@@ -1,0 +1,23 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Project5.App"
+             RequestedThemeVariant="Default"
+			 xmlns:System="clr-namespace:System;assembly=mscorlib"
+			 xmlns:dialogHostAvalonia="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
+			 xmlns:styling="clr-namespace:FluentAvalonia.Styling;assembly=FluentAvalonia"
+			 xmlns:localConverter="clr-namespace:Project5.Controller.Converter;assembly=Project5">
+	<!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+	<Application.Resources>
+		<FontFamily x:Key="Symbols">avares://Project5/Assets/Symbols.ttf#Symbols</FontFamily>
+		<localConverter:PlayerWindowTitleConverter x:Key="playerWindowTitleConverter"/>
+		<localConverter:TimeSpanFormatConverter x:Key="timeSpanFormatConverter"/>
+	</Application.Resources>
+	<Application.Styles>
+		<styling:FluentAvaloniaTheme  PreferSystemTheme="True" PreferUserAccentColor="True"/>
+		<dialogHostAvalonia:DialogHostStyles/>
+		<Style Selector="Button.Symbol">
+			<Setter Property="FontSize" Value="20"/>
+			<Setter Property="FontFamily" Value="{StaticResource Symbols}"/>
+		</Style>
+	</Application.Styles>
+</Application>

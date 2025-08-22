@@ -1,0 +1,87 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:Project5.Model"
+        xmlns:prject5app="using:Project5.Controller.Project5App"
+		xmlns:usc="using:Project5.View.UserControls"
+		xmlns:l="using:Project5.Language"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="500"
+        x:Class="Project5.MainWindow"
+        Title="{Binding Status, Converter={StaticResource playerWindowTitleConverter}, Mode=OneWay}"
+		Icon="/Assets/AppIcon.ico"
+		xmlns:localConverter="clr-namespace:Project5.Controller.Converter;assembly=Project5"
+		x:DataType="vm:Player">
+	<Window.Resources>
+		<localConverter:VolumeDisplayConverter x:Key="volumeDisplayConverter"/>
+		<localConverter:PlayModeToBoolConverter x:Key="playModeToBoolConverter"/>
+	</Window.Resources>
+	<DockPanel>
+		<Menu DockPanel.Dock="Top">
+			<MenuItem Header="{x:Static l:Language.File}">
+				<MenuItem Header="{x:Static l:Language.AddFile}"/>
+				<MenuItem Header="{x:Static l:Language.AddFolder}"/>
+				<MenuItem Header="{x:Static l:Language.AddURL}"/>
+			</MenuItem>
+			<MenuItem Header="{x:Static l:Language.Control}">
+				<MenuItem Header="{x:Static l:Language.PlayMode}">
+					<RadioButton GroupName="PlayMode" Content="{x:Static l:Language.OrderPlay}"
+								 IsChecked="{Binding PlayMode, Converter={StaticResource playModeToBoolConverter}, ConverterParameter=0, Mode=TwoWay}"/>
+					<RadioButton GroupName="PlayMode" Content="{x:Static l:Language.ShufflePlay}"
+								 IsChecked="{Binding PlayMode, Converter={StaticResource playModeToBoolConverter}, ConverterParameter=3, Mode=TwoWay}"/>
+					<RadioButton GroupName="PlayMode" Content="{x:Static l:Language.TrackLoop}"
+								 IsChecked="{Binding PlayMode, Converter={StaticResource playModeToBoolConverter}, ConverterParameter=2, Mode=TwoWay}"/>
+					<RadioButton GroupName="PlayMode" Content="{x:Static l:Language.PlaylistLoop}"
+								 IsChecked="{Binding PlayMode, Converter={StaticResource playModeToBoolConverter}, ConverterParameter=1, Mode=TwoWay}"/>
+				</MenuItem>
+				<MenuItem Header="{x:Static l:Language.ABRepeat}"/>
+			</MenuItem>
+		</Menu>
+		<Grid ColumnDefinitions="*,*" RowDefinitions="Auto,*" Margin="10">
+			<DockPanel>
+				<TextBlock DockPanel.Dock="Top" TextAlignment="Center" Text="{Binding DisplayTitle}"/>
+				<Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,*,Auto,Auto,*" Grid.Row="0" Grid.Column="0">
+					<Image Grid.Row="1" Grid.Column="0" Width="100" Height="100" Name="ImgAlbumPicture" Source="{Binding AlbumPicture}" Margin="0,0,10,0"/>
+					<Grid RowDefinitions="Auto,Auto,Auto,Auto" Grid.Column="1" Grid.Row="1">
+						<WrapPanel Grid.Row="0">
+							<TextBlock Text="{x:Static l:Language.TitleDot}" />
+							<TextBlock Text="{Binding AudioInfo.Tag.Title}" />
+						</WrapPanel>
+						<WrapPanel Grid.Row="1">
+							<TextBlock Text="{x:Static l:Language.AlbumDot}" />
+							<TextBlock Text="{Binding AudioInfo.Tag.Album}" />
+						</WrapPanel>
+						<WrapPanel Grid.Row="2">
+							<TextBlock Text="{x:Static l:Language.ArtistDot}" />
+							<TextBlock Text="{Binding AudioInfo.Tag.Artist}" />
+						</WrapPanel>
+						<WrapPanel Grid.Row="3">
+							<TextBlock Text="{x:Static l:Language.FormatDot}" />
+							<TextBlock Text="{Binding AudioInfo.Type}" />
+						</WrapPanel>
+					</Grid>
+					<Grid ColumnDefinitions="Auto,*,Auto" Grid.Row="2" Grid.ColumnSpan="2">
+						<TextBlock Grid.Column="0" Grid.Row="0" Margin="0,12,10,0" Text="{Binding Position, Converter={StaticResource timeSpanFormatConverter}, ConverterParameter=0, Mode=OneWay}">00:00</TextBlock>
+						<TextBlock Grid.Column="2" Grid.Row="0" Margin="10,12,0,0" Text="{Binding Length, Converter={StaticResource timeSpanFormatConverter}, ConverterParameter=0, Mode=OneWay}">00:00</TextBlock>
+						<Slider Grid.Column="1" Grid.Row="0" Maximum="{Binding Length}" Value="{Binding Position}"/>
+					</Grid>
+					<Grid ColumnDefinitions="*,200" Grid.Row="3" Grid.ColumnSpan="2">
+						<WrapPanel Margin="0,9,0,0">
+							<Button Click="PreviousButton_Click" ToolTip.Tip="{x:Static l:Language.Previous}" Margin="0,0,5,0" Classes="Symbol" Content="&#57600;"/>
+							<Button Click="PlayButton_Click" ToolTip.Tip="{x:Static l:Language.Play}" Margin="0,0,5,0" Classes="Symbol" Content="&#57602;"/>
+							<Button Click="PauseButton_Click" ToolTip.Tip="{x:Static l:Language.Pause}" Margin="0,0,5,0" Classes="Symbol" Content="&#57603;"/>
+							<Button Click="StopButton_Click" ToolTip.Tip="{x:Static l:Language.Stop}" Margin="0,0,5,0" Classes="Symbol" Content="&#57691;"/>
+							<Button Click="NextButton_Click" ToolTip.Tip="{x:Static l:Language.Next}" Margin="0,0,5,0" Classes="Symbol" Content="&#57601;"/>
+						</WrapPanel>
+						<Grid ColumnDefinitions="Auto,*,Auto" Grid.Column="1">
+							<TextBlock Grid.Column="2" Grid.Row="0" Margin="10,12,0,0" Text="{Binding Volume, Converter={StaticResource volumeDisplayConverter}}"/>
+							<Slider Grid.Column="1" Grid.Row="0" Value="{Binding Volume}" Maximum="100"/>
+						</Grid>
+					</Grid>
+					<usc:LyricsView Grid.Row="4" Grid.ColumnSpan="2" Margin="0,10,0,0" x:Name="lyricsView" />
+				</Grid>
+			</DockPanel>
+			<usc:PlaylistEditor Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" IsEditActivePlaylist="True" x:Name="playlist"/>
+		</Grid>
+	</DockPanel>
+</Window>

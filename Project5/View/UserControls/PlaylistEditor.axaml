@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:ui="using:FluentAvalonia.UI.Controls"
+			 xmlns:l="using:Project5.Language"
+			 xmlns:local="clr-namespace:Project5.View.UserControls"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Project5.View.UserControls.PlaylistEditor"
+			 x:DataType="vm:Playlist"
+			 x:Name="Pleditor"
+			 xmlns:vm="using:Project5.Model"
+			 xmlns:localConverter="clr-namespace:Project5.Controller.Converter;assembly=Project5"
+			 xmlns:dialogHost="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia">
+	<UserControl.Resources>
+		<localConverter:TimeSpanFormatConverter x:Key="timeSpanFormatConverter"/>
+		<StackPanel x:Key="ProgressView">
+			<Label Content="{x:Static l:Language.MsgAddingFile}" x:Name="lbProgressStatus"/>
+			<ProgressBar IsIndeterminate="True" x:Name="pbProgress"/>
+			<Button Margin="0 16 0 0" Content="{x:Static l:Language.Cancel}" Click="CancelButton_Click"/>
+		</StackPanel>
+	</UserControl.Resources>
+	<dialogHost:DialogHost CloseOnClickAway="False" Identifier="ProgressDialogHost" x:Name="ProgressDialogHost">
+		<DockPanel>
+			<Menu DockPanel.Dock="Top">
+				<MenuItem Header="{x:Static l:Language.Play}" IsVisible="{Binding !IsEditActivePlaylist, RelativeSource={RelativeSource AncestorType={x:Type local:PlaylistEditor}}}">
+					<MenuItem Header="{x:Static l:Language.Play}"/>
+					<MenuItem Header="{x:Static l:Language.LineUp}"/>
+				</MenuItem>
+				<MenuItem Header="{x:Static l:Language.SendTo}" >
+					<MenuItem Header="{x:Static l:Language.MediaLibrary}"/>
+				</MenuItem>
+				<MenuItem Header="{x:Static l:Language.Add}">
+					<MenuItem Header="{x:Static l:Language.AddFile}" Click="AddFile_Click"/>
+					<MenuItem Header="{x:Static l:Language.AddFolder}" Click="AddFolder_Click"/>
+					<MenuItem Header="{x:Static l:Language.AddURL}"/>
+				</MenuItem>
+				<MenuItem Header="{x:Static l:Language.Remove}">
+					<MenuItem Header="{x:Static l:Language.RemoveSelectedItems}" Click="RemoveSelectedItemsButton_Click"/>
+					<MenuItem Header="{x:Static l:Language.Clear}" Click="Clear_Click"/>
+					<MenuItem Header="{x:Static l:Language.KeepSelectedItems}" Click="KeepSelectedItemsButton_Click"/>
+				</MenuItem>
+				<MenuItem Header="{x:Static l:Language.Playlist}">
+					<MenuItem Header="{x:Static l:Language.ImportPlaylist}">
+						<MenuItem Header="{x:Static l:Language.FromFile}"/>
+						<MenuItem Header="{x:Static l:Language.FormActivePlaylist}" IsVisible="{Binding !IsEditActivePlaylist, ElementName=Pleditor}"/>
+					</MenuItem>
+					<MenuItem Header="{x:Static l:Language.ExportPlaylsit}">
+					</MenuItem>
+				</MenuItem>
+			</Menu>
+			<Grid DockPanel.Dock="Bottom" RowDefinitions="1*,Auto">
+				<DataGrid x:Name="dgPlaylist" x:DataType="vm:PlaylistItem" Grid.Row="0" DockPanel.Dock="Top" IsReadOnly="True" GridLinesVisibility="All" DoubleTapped="dgPlaylist_DoubleTapped">
+					<DataGrid.Columns>
+						<DataGridTextColumn Width="*" Header="{x:Static l:Language.DisplayName}" Binding="{Binding DisplayTitle}" />
+						<DataGridTextColumn Width="Auto" Header="{x:Static l:Language.Length}" Binding="{Binding Length, Converter={StaticResource timeSpanFormatConverter}, ConverterParameter=0, Mode=OneWay}"/>
+					</DataGrid.Columns>
+				</DataGrid>
+				<Grid x:Name="separator" Grid.Row="1" DockPanel.Dock="Bottom" ColumnDefinitions="Auto, Auto, Auto, Auto" x:DataType="vm:Playlist">
+					<TextBlock Text="{Binding Count}"/>
+					<Border Grid.Column="1" Width="1"  Margin="3"/>
+					<TextBlock Grid.Column="2" Text="{Binding TotalLength, Converter={StaticResource timeSpanFormatConverter}, ConverterParameter=0, Mode=OneWay}"/>
+				</Grid>
+			</Grid>
+		</DockPanel>
+	</dialogHost:DialogHost>
+</UserControl>
