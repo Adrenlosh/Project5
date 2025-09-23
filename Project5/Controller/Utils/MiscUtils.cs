@@ -13,8 +13,6 @@ namespace Project5.Controller.Utils
 {
     public static class MiscUtils
     {
-
-
         public static bool IsSubDirectoryOf(string potentialSubdirectory, string directory)
         {
             potentialSubdirectory = Path.GetFullPath(potentialSubdirectory);

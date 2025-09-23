@@ -42,7 +42,7 @@
 				</MenuItem>
 				<MenuItem Header="{x:Static l:Language.Playlist}">
 					<MenuItem Header="{x:Static l:Language.ImportPlaylist}">
-						<MenuItem Header="{x:Static l:Language.FromFile}"/>
+						<MenuItem Header="{x:Static l:Language.FromFile}" Click="ImportPlaylistFormFileButton_Click"/>
 						<MenuItem Header="{x:Static l:Language.FormActivePlaylist}" IsVisible="{Binding !IsEditActivePlaylist, ElementName=Pleditor}"/>
 					</MenuItem>
 					<MenuItem Header="{x:Static l:Language.ExportPlaylsit}">

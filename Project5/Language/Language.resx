@@ -309,4 +309,7 @@
   <data name="PlayerTitle" xml:space="preserve">
     <value>[{1}]{0} - Project5</value>
   </data>
+  <data name="FilterPlaylistJSON" xml:space="preserve">
+    <value>Playlist File|*.json</value>
+  </data>
 </root>

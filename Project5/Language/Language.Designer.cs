@@ -259,6 +259,15 @@ namespace Project5.Language {
         }
         
         /// <summary>
+        ///   查找类似 Playlist File|*.json 的本地化字符串。
+        /// </summary>
+        public static string FilterPlaylistJSON {
+            get {
+                return ResourceManager.GetString("FilterPlaylistJSON", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Form Active Playlist 的本地化字符串。
         /// </summary>
         public static string FormActivePlaylist {

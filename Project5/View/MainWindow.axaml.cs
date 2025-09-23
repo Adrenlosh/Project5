@@ -11,9 +11,15 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        Project5App.Player.PlayCompleted += Player_PlayCompleted;
         playlist.PlayItem += Playlist_PlayItem;
         DataContext = Project5App.Player;
 
+    }
+
+    private void Player_PlayCompleted(object? sender, EventArgs e)
+    {
+        NextButton_Click(sender, new());
     }
 
     private void Playlist_PlayItem(object? sender, EventArgs e)

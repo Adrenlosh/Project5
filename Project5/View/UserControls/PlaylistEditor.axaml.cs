@@ -215,4 +215,22 @@ public partial class PlaylistEditor : UserControl
             PlayItem?.Invoke(item, EventArgs.Empty);
         }
     }
+
+    private async void ImportPlaylistFormFileButton_Click(object? sender, RoutedEventArgs e)
+    {
+        var topLevel = TopLevel.GetTopLevel(this);
+        if (topLevel?.StorageProvider == null)
+        {
+            return;
+        }
+        var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            AllowMultiple = false,
+            FileTypeFilter = MiscUtils.ParseFileTypeFilter(Language.Language.FilterPlaylistJSON)
+        });
+        if (files.Count > 0)
+        {
+            PlaylistHelper.ReplacePlaylist(files[0].Path?.LocalPath, EditPlaylistIndex);
+        }
+    }
 }
